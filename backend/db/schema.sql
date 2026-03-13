@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS CATEGORY (
+    Category_ID INT PRIMARY KEY,
+    Category_Name VARCHAR(50)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS INGREDIENT (
+    Ingredient_ID INT PRIMARY KEY,
+    Ingredient_Name VARCHAR(50),
+    Category_ID INT,
+    Unit VARCHAR(20),
+    FOREIGN KEY (Category_ID) REFERENCES CATEGORY(Category_ID)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS SUPPLIER (
+    Supplier_ID INT PRIMARY KEY,
+    Supplier_Name VARCHAR(50),
+    Contact VARCHAR(15)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS PURCHASE (
+    Purchase_ID INT PRIMARY KEY,
+    Ingredient_ID INT,
+    Supplier_ID INT,
+    Quantity INT,
+    Purchase_Date DATE,
+    FOREIGN KEY (Ingredient_ID) REFERENCES INGREDIENT(Ingredient_ID),
+    FOREIGN KEY (Supplier_ID) REFERENCES SUPPLIER(Supplier_ID)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS STOCK (
+    Stock_ID INT PRIMARY KEY,
+    Ingredient_ID INT,
+    Available_Quantity INT,
+    FOREIGN KEY (Ingredient_ID) REFERENCES INGREDIENT(Ingredient_ID)
+) ENGINE=InnoDB;
